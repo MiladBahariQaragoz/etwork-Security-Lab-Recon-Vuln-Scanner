@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+apis.md
+
+# Scan outputs / raw artifacts (sanitise before committing samples)
+data/
+output/
+*.xml
+*.nessus
+nuclei-output/
+scans/
+
+# VM images / lab artifacts (never commit)
+*.vmdk
+*.vdi
+*.ova
+*.iso
+*.qcow2
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
