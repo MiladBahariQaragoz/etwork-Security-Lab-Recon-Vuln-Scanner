@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sV -sC --script vuln -oX - 192.168.56.101" start="1700000000" version="7.94">
+  <host starttime="1700000000" endtime="1700000300">
+    <status state="up" reason="arp-response"/>
+    <address addr="192.168.56.101" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="metasploitable.lab" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="21">
+        <state state="open" reason="syn-ack"/>
+        <service name="ftp" product="vsftpd" version="2.3.4" method="probed" conf="10">
+          <cpe>cpe:/a:vsftpd:vsftpd:2.3.4</cpe>
+        </service>
+        <script id="vulners" output="cpe:/a:vsftpd:vsftpd:2.3.4: CVE-2011-2523 10.0 https://vulners.com/cve/CVE-2011-2523">
+          <table key="cpe:/a:vsftpd:vsftpd:2.3.4">
+            <table>
+              <elem key="type">cve</elem>
+              <elem key="id">CVE-2011-2523</elem>
+              <elem key="cvss">10.0</elem>
+              <elem key="is_exploit">true</elem>
+            </table>
+          </table>
+        </script>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="4.7p1 Debian 8ubuntu1" method="probed" conf="10">
+          <cpe>cpe:/a:openbsd:openssh:4.7p1</cpe>
+        </service>
+      </port>
+      <port protocol="tcp" portid="23">
+        <state state="open" reason="syn-ack"/>
+        <service name="telnet" product="Linux telnetd" method="probed" conf="10"/>
+        <script id="telnet-encryption" output="Telnet server does not support encryption"/>
+      </port>
+      <port protocol="tcp" portid="80">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="Apache httpd" version="2.2.8" extrainfo="(Ubuntu) DAV/2" method="probed" conf="10">
+          <cpe>cpe:/a:apache:http_server:2.2.8</cpe>
+        </service>
+        <script id="http-slowloris-check" output="VULNERABLE: Slowloris DoS attack (CVE-2007-6750)"/>
+        <script id="vulners" output="cpe:/a:apache:http_server:2.2.8: CVE-2017-7679 7.5">
+          <table key="cpe:/a:apache:http_server:2.2.8">
+            <table>
+              <elem key="type">cve</elem>
+              <elem key="id">CVE-2017-7679</elem>
+              <elem key="cvss">7.5</elem>
+            </table>
+          </table>
+        </script>
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack"/>
+        <service name="netbios-ssn" product="Samba smbd" version="3.0.20-Debian" method="probed" conf="10">
+          <cpe>cpe:/a:samba:samba:3.0.20</cpe>
+        </service>
+      </port>
+      <port protocol="tcp" portid="3306">
+        <state state="open" reason="syn-ack"/>
+        <service name="mysql" product="MySQL" version="5.0.51a-3ubuntu5" method="probed" conf="10"/>
+      </port>
+    </ports>
+    <hostscript>
+      <script id="smb-vuln-cve-2017-7494" output="VULNERABLE: Samba SambaCry RCE (CVE-2017-7494). State: VULNERABLE. CVSS: 9.8"/>
+    </hostscript>
+  </host>
+</nmaprun>
