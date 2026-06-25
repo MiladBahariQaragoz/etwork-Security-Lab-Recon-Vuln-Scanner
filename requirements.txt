@@ -1,0 +1,7 @@
+# Runtime: none — netrecon uses only the Python standard library.
+# External CLI tools the wrapper orchestrates (install separately on the scanner host):
+#   - nmap    https://nmap.org/
+#   - nuclei  https://github.com/projectdiscovery/nuclei
+#
+# Development only:
+pytest>=7

@@ -12,6 +12,11 @@ output/
 *.nessus
 nuclei-output/
 scans/
+# ...but keep sanitised, lab-only test fixtures and committed examples.
+!tests/fixtures/
+!tests/fixtures/**
+!examples/
+!examples/**
 
 # VM images / lab artifacts (never commit)
 *.vmdk

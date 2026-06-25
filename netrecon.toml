@@ -1,0 +1,19 @@
+# netrecon configuration — example for the isolated home lab.
+# Copy/edit to match your host-only network. The subnets list is the SCOPE
+# allow-list: the scanner refuses any target outside it (see netrecon/safety.py).
+
+[lab]
+# Host-only / isolated lab subnet(s) only. NEVER put a public range here.
+subnets = ["192.168.56.0/24"]
+
+[scan]
+nmap_bin = "nmap"
+# Service/version detection + default scripts + the "vuln" NSE category.
+nmap_args = ["-sV", "-sC", "--script", "vuln"]
+nuclei_bin = "nuclei"
+nuclei_severity = ["critical", "high", "medium", "low"]
+
+[firewall]
+# TCP ports that remain intentionally exposed after hardening (everything else
+# is denied by the generated nftables ruleset). Default: SSH only.
+allowed_services = [22]

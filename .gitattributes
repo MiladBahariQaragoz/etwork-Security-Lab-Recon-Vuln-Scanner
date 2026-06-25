@@ -1,0 +1,5 @@
+# Normalize line endings: LF in the repo for text/code.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.svg text eol=lf

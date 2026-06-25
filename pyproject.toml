@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netrecon"
+version = "0.1.0"
+description = "Recon / vulnerability-scan orchestrator for an isolated home security lab (Nmap + Nuclei -> CVSS-ranked report)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "MiladBahariQaragoz" }]
+keywords = ["security", "nmap", "nuclei", "vulnerability", "recon", "cvss"]
+
+# Intentionally dependency-free: stdlib only (argparse, ipaddress, xml.etree,
+# json, tomllib). The real scanners (nmap, nuclei) are external CLIs the wrapper
+# shells out to when present; the pipeline also runs offline against saved output.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+netrecon = "netrecon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/MiladBahariQaragoz/etwork-Security-Lab-Recon-Vuln-Scanner"
+
+[tool.setuptools.packages.find]
+include = ["netrecon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
