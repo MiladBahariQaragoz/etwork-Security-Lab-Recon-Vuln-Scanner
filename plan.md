@@ -50,3 +50,13 @@ via firewall segmentation (before/after).
 
 ## Decision log
 - 2026-06-25 — Project scaffolded; chose nftables + Nuclei as the default path.
+- 2026-06-25 — Built the full `netrecon` tool (stdlib-only Python 3.11+): scope guard,
+  nmap runner + XML/NSE/vulners parser, nuclei runner + JSONL parser, CVSS scoring,
+  correlation/dedup, JSON+Markdown report, nftables generator, attack-surface diff, CLI.
+- 2026-06-25 — Kept it dependency-free; `nmap`/`nuclei` are optional external CLIs so the
+  pipeline runs offline against saved output (enables committed examples + CI-able tests).
+- 2026-06-25 — Correlation merge keeps the most informative description when two tools report
+  the same CVE (nuclei writeup preferred over a terse `vulners:` line).
+- 2026-06-25 — Demo (fixture-driven) shows 97.1% attack-surface reduction after segmentation;
+  28 pytest tests green. Physical 3-VM lab build (P1) is documented in `docs/lab-setup.md` and
+  is the owner's hands-on step.

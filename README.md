@@ -29,11 +29,40 @@ A small **lab network** + a Python **recon/vuln-scan orchestrator** that produce
    weak-protocol finding (e.g. Telnet, SMBv1).
 
 ## Definition of done
-- [ ] Public repo with a sample vuln-assessment report (sanitised lab IPs).
-- [ ] Network diagram of the lab (before/after segmentation).
-- [ ] Scanner correlates Nmap + a CVE source into one ranked report.
-- [ ] Documented before/after attack-surface reduction from firewall rules.
-- [ ] A "responsible use / scope" disclaimer — only scan your own lab.
+- [x] Public repo with a sample vuln-assessment report (sanitised lab IPs) — [`examples/`](examples/).
+- [x] Network diagram of the lab (before/after segmentation) — [`docs/network-diagram.md`](docs/network-diagram.md).
+- [x] Scanner correlates Nmap + a CVE source into one ranked report — `netrecon scan`.
+- [x] Documented before/after attack-surface reduction from firewall rules — **97.1%** in the demo run.
+- [x] A "responsible use / scope" disclaimer — only scan your own lab — [`DISCLAIMER.md`](DISCLAIMER.md).
+
+## Quickstart (the `netrecon` tool)
+Pure-stdlib Python 3.11+; the real scanners (`nmap`, `nuclei`) are optional — the pipeline also
+runs against saved tool output, which is how the committed examples are produced.
+
+```bash
+# 1. Point the scope guard at YOUR host-only lab subnet
+$EDITOR netrecon.toml          # lab.subnets = ["192.168.56.0/24"]
+
+# 2. Live scan (needs nmap/nuclei on PATH); refuses anything outside lab.subnets
+python -m netrecon scan 192.168.56.101 -o output
+
+# 2b. ...or run offline against saved scanner output
+python -m netrecon scan --nmap-xml tests/fixtures/metasploitable_before.xml \
+                        --nuclei-jsonl tests/fixtures/nuclei_before.jsonl -o output
+
+# 3. Generate a deny-by-default nftables ruleset from the findings
+python -m netrecon harden output/report.json -o output/lab-segment.nft
+
+# 4. Re-scan behind the firewall, then quantify the reduction
+python -m netrecon diff before.json after.json
+```
+
+Commands: `scan` (recon + vuln → ranked JSON + Markdown), `report` (re-render MD from JSON),
+`harden` (findings → nftables), `diff` (before/after attack-surface). Run `pytest` for the suite.
+
+- **Design & decisions:** [`plan.md`](plan.md) · **Progress:** [`checklist.md`](checklist.md)
+- **Lab build & isolation:** [`docs/lab-setup.md`](docs/lab-setup.md)
+- **Safety boundary:** scope enforced in code ([`netrecon/safety.py`](netrecon/safety.py)) + [`DISCLAIMER.md`](DISCLAIMER.md)
 
 ## Build order
 1. Build the host-only lab; confirm isolation (no scanning the public internet).
