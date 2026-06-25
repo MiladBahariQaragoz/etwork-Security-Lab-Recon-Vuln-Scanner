@@ -1,0 +1,102 @@
+{
+  "target_subnet": "192.168.56.0/24",
+  "generated_at": "2026-06-25T10:31:41+00:00",
+  "hosts": [
+    {
+      "ip": "192.168.56.101",
+      "hostname": "metasploitable.lab",
+      "state": "up",
+      "ports": [
+        {
+          "port": 22,
+          "protocol": "tcp",
+          "state": "open",
+          "service": {
+            "name": "ssh",
+            "product": "OpenSSH",
+            "version": "4.7p1 Debian 8ubuntu1",
+            "extrainfo": "",
+            "cpe": [
+              "cpe:/a:openbsd:openssh:4.7p1"
+            ]
+          }
+        },
+        {
+          "port": 21,
+          "protocol": "tcp",
+          "state": "filtered",
+          "service": {
+            "name": "ftp",
+            "product": "",
+            "version": "",
+            "extrainfo": "",
+            "cpe": []
+          }
+        },
+        {
+          "port": 23,
+          "protocol": "tcp",
+          "state": "filtered",
+          "service": {
+            "name": "telnet",
+            "product": "",
+            "version": "",
+            "extrainfo": "",
+            "cpe": []
+          }
+        },
+        {
+          "port": 80,
+          "protocol": "tcp",
+          "state": "filtered",
+          "service": {
+            "name": "http",
+            "product": "",
+            "version": "",
+            "extrainfo": "",
+            "cpe": []
+          }
+        },
+        {
+          "port": 445,
+          "protocol": "tcp",
+          "state": "filtered",
+          "service": {
+            "name": "microsoft-ds",
+            "product": "",
+            "version": "",
+            "extrainfo": "",
+            "cpe": []
+          }
+        },
+        {
+          "port": 3306,
+          "protocol": "tcp",
+          "state": "filtered",
+          "service": {
+            "name": "mysql",
+            "product": "",
+            "version": "",
+            "extrainfo": "",
+            "cpe": []
+          }
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "hosts_up": 1,
+    "open_ports": 1,
+    "total_findings": 0,
+    "severity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0,
+      "info": 0,
+      "unknown": 0
+    },
+    "attack_surface_score": 1.0
+  }
+}

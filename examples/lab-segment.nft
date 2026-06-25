@@ -1,0 +1,36 @@
+#!/usr/sbin/nft -f
+# netrecon — generated lab segmentation ruleset (deny-by-default).
+# Intended exposed services: [22]
+# Discovered services now blocked: 21, 23, 80, 445, 3306
+#
+# Apply on the to-be-hardened segment, then re-scan to measure attack-surface
+# reduction. LAB USE ONLY — see DISCLAIMER.md.
+
+flush ruleset
+
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        # Stateful baseline.
+        ct state established,related accept
+        ct state invalid drop
+        iif "lo" accept
+        ip protocol icmp accept
+
+        # Intentionally exposed services.
+        tcp dport { 22 } accept
+
+        # Everything else (incl. the discovered vulnerable services) is dropped
+        # by the default policy. Log first for visibility.
+        limit rate 5/minute log prefix "[netrecon-drop] " counter
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}
